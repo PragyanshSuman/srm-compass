@@ -1,0 +1,27 @@
+# ---- Python / FastAPI (api) ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- Node / Next.js (frontend) ----
+node_modules/
+.next/
+out/
+next-env.d.ts
+.turbo/
+
+# ---- Secrets & runtime data (NEVER commit) ----
+.env
+.env.local
+*.key
+api/data/
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
