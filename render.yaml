@@ -1,0 +1,27 @@
+# Render Blueprint for the SRM Compass backend (FastAPI).
+# Render → New → Blueprint → select this repo. After the first deploy, set the
+# two secret env vars below (CHAT_API_KEY, CORS_ORIGINS) in the dashboard.
+services:
+  - type: web
+    name: srm-compass-api
+    runtime: python
+    plan: free            # free sleeps after ~15 min idle; upgrade for always-on + a disk
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: API_SECRET_KEY        # stable, auto-generated once by Render
+        generateValue: true
+      - key: DEMO_MODE
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: CHAT_API_BASE
+        value: https://api.groq.com/openai/v1
+      - key: CHAT_MODEL
+        value: openai/gpt-oss-120b
+      - key: CHAT_API_KEY          # set in dashboard: your Groq key
+        sync: false
+      - key: CORS_ORIGINS          # set in dashboard: your Vercel URL, e.g. https://srm-compass.vercel.app
+        sync: false

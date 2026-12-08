@@ -20,7 +20,12 @@ def _secret_key(data_dir: Path) -> bytes:
     production; in development a key is generated once into data/secret.key."""
     env = os.getenv("API_SECRET_KEY")
     if env:
-        return env.encode()
+        # Accept any string (e.g. a host-generated secret): derive a valid
+        # 32-byte url-safe-base64 Fernet key from it, deterministically.
+        import base64
+        import hashlib
+
+        return base64.urlsafe_b64encode(hashlib.sha256(env.encode()).digest())
     path = data_dir / "secret.key"
     if path.exists():
         return path.read_bytes().strip()

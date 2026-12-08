@@ -137,6 +137,10 @@ Covers the Academia login flow, HTML parsers, the per-student term logic, the AP
 
 ---
 
+## 🚀 Deployment
+
+Deploy the backend on **Render** and the frontend on **Vercel** — see **[DEPLOY.md](DEPLOY.md)** for step-by-step instructions (`render.yaml` blueprint included).
+
 ## 🔒 Security & privacy
 
 - Your Academia **password is never stored** — it's used once to sign in, then discarded.
