@@ -13,6 +13,8 @@ Log in with your **SRM Academia** account and see your timetable, attendance, ma
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)
 
+### [🔴 Live demo → srm-compass-sigma.vercel.app](https://srm-compass-sigma.vercel.app)
+
 <img src="docs/screenshots/dashboard-light.png" alt="SRM Portal dashboard" width="100%" />
 
 </div>
