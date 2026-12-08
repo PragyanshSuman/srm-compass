@@ -105,16 +105,16 @@ body {
 /* Aurora mesh background — slow drifting color blobs behind the dark base */
 .aurora {
   position: fixed; inset: 0; z-index: -2; overflow: hidden;
-  background: #070a14;
+  background: #0b0616;
 }
 .aurora::before, .aurora::after {
   content: ""; position: absolute; inset: -30%;
   background:
-    radial-gradient(42% 42% at 18% 22%, rgba(79,123,255,0.42), transparent 60%),
-    radial-gradient(38% 38% at 82% 18%, rgba(168,85,247,0.38), transparent 60%),
-    radial-gradient(44% 44% at 72% 82%, rgba(255,93,177,0.30), transparent 62%),
-    radial-gradient(40% 40% at 25% 85%, rgba(34,211,238,0.26), transparent 60%);
-  filter: blur(70px) saturate(140%);
+    radial-gradient(42% 42% at 16% 18%, rgba(232,121,249,0.42), transparent 60%),
+    radial-gradient(40% 40% at 84% 14%, rgba(139,92,246,0.40), transparent 60%),
+    radial-gradient(46% 46% at 78% 86%, rgba(34,211,238,0.34), transparent 62%),
+    radial-gradient(40% 40% at 22% 88%, rgba(217,70,239,0.30), transparent 60%);
+  filter: blur(72px) saturate(150%);
   animation: aurora-drift 26s ease-in-out infinite alternate;
 }
 .aurora::after { animation-duration: 38s; animation-direction: alternate-reverse; opacity: 0.7; }
@@ -197,22 +197,23 @@ html { color-scheme: dark; }
 html[data-theme="light"] { color-scheme: light; }
 
 :root, html[data-theme="dark"] {
-  --bg: #080b14;
-  --card: rgba(255,255,255,0.055);
-  --card-strong: rgba(255,255,255,0.08);
-  --card-solid: #0f1420;
-  --inset: rgba(255,255,255,0.04);
-  --border: rgba(255,255,255,0.09);
-  --border-strong: rgba(255,255,255,0.14);
-  --txt: #f1f5f9;
-  --txt-muted: #94a3b8;
-  --txt-dim: #64748b;
-  --brand-a: #4f7bff;
-  --brand-b: #a855f7;
-  --shadow: 0 14px 44px -16px rgba(0,0,0,0.65);
+  /* Synthwave Plum — deep plum base, magenta + cyan accents */
+  --bg: #0b0616;
+  --card: rgba(173,140,255,0.055);
+  --card-strong: rgba(173,140,255,0.09);
+  --card-solid: #160b29;
+  --inset: rgba(173,140,255,0.055);
+  --border: rgba(186,160,255,0.13);
+  --border-strong: rgba(186,160,255,0.2);
+  --txt: #f4eefc;
+  --txt-muted: #b3a5cc;
+  --txt-dim: #7a6e93;
+  --brand-a: #e879f9;
+  --brand-b: #22d3ee;
+  --shadow: 0 16px 48px -16px rgba(0,0,0,0.7);
   --ring-track: rgba(255,255,255,0.08);
-  --hover: rgba(255,255,255,0.06);
-  --nav: rgba(10,13,22,0.60);
+  --hover: rgba(186,160,255,0.08);
+  --nav: rgba(13,7,26,0.62);
 }
 html[data-theme="light"] {
   --bg: #eef2fb;
@@ -293,3 +294,6 @@ html[data-theme="light"] .grain { opacity: 0.25; mix-blend-mode: multiply; }
 .link { color: var(--brand-a); }
 .link:hover { filter: brightness(1.12); }
 .divide-token > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
+
+/* Mobile: keep cards from spilling; wide tables scroll inside their card */
+.card { overflow: hidden; }
